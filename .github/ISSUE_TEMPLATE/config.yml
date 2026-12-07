@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/DevRohan33/igautopilot/security/advisories/new
+    about: Report security issues privately, not as a public issue.
+  - name: Maintainer
+    url: https://rohanparveag.in
+    about: Rohan Parveag, creator and maintainer of igautopilot.

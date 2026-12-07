@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="igautopilot: your Instagram on autopilot">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#03110f"/>
+      <stop offset="0.55" stop-color="#062a25"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.18" r="0.55">
+      <stop offset="0" stop-color="#facc15" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#facc15" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#facc15"/>
+      <stop offset="0.5" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <style>
+      .t { font-family: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .m { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#glow)"/>
+
+  <!-- logo: a camera ring with a play arrow -->
+  <g transform="translate(96 92)">
+    <rect x="0" y="0" width="112" height="112" rx="30" fill="none" stroke="url(#ring)" stroke-width="9"/>
+    <path d="M44 34 L82 56 L44 78 Z" fill="#facc15"/>
+    <circle cx="88" cy="22" r="6" fill="#5eead4"/>
+  </g>
+
+  <text x="248" y="150" class="t" font-size="76" font-weight="800" fill="#ffffff" letter-spacing="-2">igautopilot</text>
+  <text x="250" y="196" class="t" font-size="27" font-weight="500" fill="#cbd5e1">Your Instagram, on autopilot. From folders on your own computer.</text>
+
+  <!-- the pipeline as pills -->
+  <g class="m" font-size="17" font-weight="600">
+    <g transform="translate(250 236)">
+      <rect width="118" height="40" rx="20" fill="#ffffff" fill-opacity="0.08" stroke="#5eead4" stroke-opacity="0.5"/>
+      <text x="59" y="26" text-anchor="middle" fill="#5eead4">research</text>
+    </g>
+    <text x="382" y="262" fill="#64748b" font-size="20">→</text>
+    <g transform="translate(406 236)">
+      <rect width="96" height="40" rx="20" fill="#ffffff" fill-opacity="0.08" stroke="#5eead4" stroke-opacity="0.5"/>
+      <text x="48" y="26" text-anchor="middle" fill="#5eead4">create</text>
+    </g>
+    <text x="516" y="262" fill="#64748b" font-size="20">→</text>
+    <g transform="translate(540 236)">
+      <rect width="108" height="40" rx="20" fill="#ffffff" fill-opacity="0.08" stroke="#5eead4" stroke-opacity="0.5"/>
+      <text x="54" y="26" text-anchor="middle" fill="#5eead4">prepare</text>
+    </g>
+    <text x="662" y="262" fill="#64748b" font-size="20">→</text>
+    <g transform="translate(686 236)">
+      <rect width="80" height="40" rx="20" fill="#facc15" fill-opacity="0.14" stroke="#facc15" stroke-opacity="0.7"/>
+      <text x="40" y="26" text-anchor="middle" fill="#facc15">post</text>
+    </g>
+    <text x="780" y="262" fill="#64748b" font-size="20">→</text>
+    <g transform="translate(804 236)">
+      <rect width="108" height="40" rx="20" fill="#ffffff" fill-opacity="0.08" stroke="#5eead4" stroke-opacity="0.5"/>
+      <text x="54" y="26" text-anchor="middle" fill="#5eead4">analyze</text>
+    </g>
+  </g>
+
+  <text x="250" y="318" class="t" font-size="17" fill="#94a3b8">Official Instagram API · runs locally · open source (MIT) · by Rohan Parveag</text>
+</svg>

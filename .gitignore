@@ -1,0 +1,132 @@
+# =====================================================================
+#  igautopilot - NOTHING personal ever goes to git.
+#  The repo holds code, docs and empty templates only. All of your own
+#  data (token, product notes, videos, images, reports, posting history)
+#  lives in workspace/ or elsewhere on your computer and stays there.
+#  Check any time:  bash scripts/check-no-personal-data.sh
+# =====================================================================
+
+# ---- 1. your workspace: everything in it, except its README ----
+workspace/*
+!workspace/README.md
+
+# ---- 2. secrets, anywhere ----
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+credentials*.json
+*secret*
+*token*.json
+
+# ---- 3. your media, anywhere: videos, audio, images, design files ----
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.heic
+*.heif
+*.tif
+*.tiff
+*.psd
+*.ai
+*.fig
+*.sketch
+*.pdf
+*.zip
+*.ttf
+*.otf
+*.woff
+*.woff2
+
+# ---- 4. your data and app output, anywhere ----
+*.csv
+!src/igautopilot/templates/workspace/2-research/inbox.csv
+*.jsonl
+*.db
+*.sqlite
+*.sqlite3
+state.json
+state.json.tmp
+day.json
+records.jsonl
+dashboard.html
+posts.json
+account-history.csv
+swipe-file.md
+analysis-*.md
+analysis-*.json
+report-*.json
+comments-*.md
+dms-*.md
+_from-access.md
+*.log
+*.tmp
+.cache/
+.system/
+
+# ---- 5. folders from a personal setup, if ever copied in ----
+queue/
+library/
+covers/
+manual/
+stories/
+reports/
+logs/
+renders/
+frames/
+stills/
+1-resources/
+2-research/
+3-studio/
+4-calendar/
+5-published/
+6-reports/
+!src/igautopilot/templates/workspace/1-resources/
+!src/igautopilot/templates/workspace/2-research/
+!src/igautopilot/templates/workspace/3-studio/
+!src/igautopilot/templates/workspace/4-calendar/
+!src/igautopilot/templates/workspace/5-published/
+!src/igautopilot/templates/workspace/6-reports/
+!src/igautopilot/templates/workspace/4-calendar/backlog/stories/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv
+venv
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ---- the ONE exception: README screenshots (demo data only, under 1 MB each) ----
+# These come from a fictional demo brand, never from your own workspace.
+!docs/img/
+!docs/img/*.png
+!docs/img/*.gif

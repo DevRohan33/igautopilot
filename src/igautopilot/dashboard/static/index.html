@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>igautopilot dashboard</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14181f;--soft:#5b6472;--line:#e4e7ec;--accent:#0f766e;--accent-2:#ccfbf1;
+  --draft:#b45309;--draft-bg:#fef3c7;--ok:#047857;--ok-bg:#d1fae5;--bad:#b91c1c;--bad-bg:#fee2e2;--muted-bg:#eef0f3;
+  --radius:12px;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#161a21;--ink:#e8eaed;--soft:#9aa3b1;--line:#262c36;
+  --accent:#2dd4bf;--accent-2:#123c38;--draft:#fbbf24;--draft-bg:#3a2a07;--ok:#34d399;--ok-bg:#0b3326;--bad:#f87171;--bad-bg:#3b1212;--muted-bg:#1d222b}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--accent)}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--card);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+aside h1{font-size:17px;margin:0 0 2px}
+aside .ws{font:11px var(--mono);color:var(--soft);word-break:break-all;margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--muted-bg);color:var(--soft)}
+.badge.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-bg)}
+nav{margin:18px 0}
+nav .g{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:14px 8px 4px}
+nav a{display:block;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+nav a:hover{background:var(--muted-bg)}
+.actions{display:grid;gap:6px;margin-top:10px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 11px;border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+main{padding:26px 30px 60px;max-width:1280px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:18px}
+section.card h2{font-size:15px;margin:0}
+section.card .help{color:var(--soft);font-size:12.5px;margin:3px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--muted-bg);border-radius:10px;padding:12px 14px}
+.stat .l{font-size:12px;color:var(--soft)}
+.stat .v{font-size:24px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat .h{font-size:11.5px;color:var(--soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.stage{border:1px solid var(--line);border-radius:10px;padding:12px;position:relative}
+.stage:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:38%;color:var(--soft);font-size:14px}
+.stage .n{font:700 11px var(--mono);color:var(--accent)}
+.stage .nm{font-weight:650}
+.stage .v{font-size:22px;font-weight:700;margin-top:4px}
+.stage .f{font:11px var(--mono);color:var(--soft)}
+.days{display:grid;gap:12px}
+.day{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.day header{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--muted-bg)}
+.day header b{font-size:13.5px}
+.day header span{color:var(--soft);font-size:12px;margin-left:8px}
+.item{display:grid;grid-template-columns:62px 92px 1fr auto;gap:12px;align-items:start;padding:11px 12px;border-top:1px solid var(--line)}
+.item .slot{font:600 13px var(--mono)}
+.thumb{width:92px;height:120px;border-radius:8px;background:var(--muted-bg);object-fit:cover;display:block}
+.item .t{font-weight:600}
+.item details{margin-top:4px;color:var(--soft);font-size:12.5px}
+.item pre{white-space:pre-wrap;font:12.5px/1.45 inherit;margin:6px 0 0;color:var(--ink)}
+.item .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--muted-bg);color:var(--soft);margin-right:4px}
+.chip.draft{background:var(--draft-bg);color:var(--draft)}
+.chip.approved,.chip.posted,.chip.done{background:var(--ok-bg);color:var(--ok)}
+.chip.failed{background:var(--bad-bg);color:var(--bad)}
+.chip.manual,.chip.new{background:var(--accent-2);color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.idea{border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;flex-direction:column;gap:6px}
+.idea .hook{font-weight:650}
+.idea ul{margin:0;padding-left:18px;color:var(--soft);font-size:12.5px}
+.idea .btns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--soft);font-size:12px;border-bottom:1px solid var(--line);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+.tablewrap{overflow:auto;max-height:520px}
+.note{color:var(--soft);font-size:12px;margin-top:8px}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:200px 1fr 60px;gap:10px;align-items:center;font-size:12.5px}
+.bar .track{height:10px;background:var(--muted-bg);border-radius:99px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:99px}
+.bar .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.bar .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md h1,.md h2,.md h3{font-size:14px;margin:14px 0 6px}.md p{margin:6px 0}.md code{font:12px var(--mono);background:var(--muted-bg);padding:1px 5px;border-radius:5px}
+.md pre{background:var(--muted-bg);padding:10px;border-radius:8px;overflow:auto}
+.mono{font:12px/1.55 var(--mono);max-height:380px;overflow:auto;white-space:pre-wrap;margin:0;padding:0;list-style:none}
+.empty{color:var(--soft);font-style:italic}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;max-width:420px;font-size:13px;white-space:pre-wrap;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+svg text{fill:var(--soft);font-size:11px}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.pipe{grid-template-columns:repeat(2,1fr)}.stage::after{display:none}
+  .item{grid-template-columns:52px 1fr}.item .thumbwrap{display:none}.item .btns{grid-column:1/-1;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1 id="title">Dashboard</h1>
+    <div class="ws" id="ws"></div>
+    <span class="badge" id="mode">snapshot</span>
+    <nav id="nav"></nav>
+    <div class="actions" id="actions">
+      <div class="g" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)">Run now</div>
+      <button class="primary" data-job="prepare">Prepare tomorrow</button>
+      <button data-job="research">Research viral posts</button>
+      <button data-job="ideas">Write 5 new ideas</button>
+      <button data-job="sync">Sync numbers</button>
+    </div>
+    <p class="note" id="hint"></p>
+    <p class="note" style="margin-top:28px">igautopilot · MIT · by <a href="https://rohanparveag.in" target="_blank" rel="noopener">Rohan Parveag</a></p>
+  </aside>
+  <main id="main"><p class="empty">Loading…</p></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const EMBEDDED = /*__DATA__*/null;
+const LIVE = /*__LIVE__*/false;
+const TOKEN = "__TOKEN__";
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = v => typeof v === "number" ? v.toLocaleString()
+  : (typeof v === "string" && /^\d{4,9}$/.test(v)) ? (+v).toLocaleString() : esc(v);
+const media = rel => LIVE ? "/file?p=" + encodeURIComponent(rel) : encodeURI(rel);
+
+function toast(msg, ms = 4000) { const t = $("#toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", ms); }
+
+async function act(body) {
+  if (!LIVE) return toast("This is a snapshot. Run `igautopilot dashboard` to use the buttons.");
+  const r = await fetch("/api/action", {method: "POST", headers: {"Content-Type": "application/json", "X-Token": TOKEN},
+                                        body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!j.ok) return toast("Error: " + (j.error || r.status));
+  if (j.started === false) toast(body.action + " is already running…");
+  else if (j.started) { toast(body.action + " started…"); pollJob(body.action); }
+  load();
+}
+
+async function pollJob(name) {
+  const j = (await (await fetch("/api/jobs")).json())[name];
+  if (!j) return;
+  if (j.state === "running") { toast(name + " running…\n" + j.log.slice(-4).join("\n"), 3000); return setTimeout(() => pollJob(name), 2000); }
+  toast(name + " " + j.state + "\n" + j.log.slice(-6).join("\n"), 9000); load();
+}
+
+/* ---------- renderers: one per section type ---------- */
+const R = {
+  stats: d => `<div class="stats">${(d.items||[]).map(i => `<div class="stat"><div class="l">${esc(i.label)}</div>
+      <div class="v">${fmt(i.value)}</div>${i.hint ? `<div class="h">${esc(i.hint)}</div>` : ""}</div>`).join("")}</div>`,
+
+  pipeline: d => `<div class="pipe">${d.stages.map(s => `<div class="stage"><div class="n">${s.n}</div>
+      <div class="nm">${esc(s.name)}</div><div class="v">${fmt(s.value)}</div>
+      <div class="h" style="font-size:11.5px;color:var(--soft)">${esc(s.hint)}</div><div class="f">${esc(s.folder)}</div></div>`).join("")}</div>`,
+
+  calendar: d => `<div class="days">${d.days.map(day => {
+      const drafts = day.items.filter(i => i.status === "draft").length;
+      return `<div class="day"><header><div><b>${esc(day.label)}</b><span>${esc(day.date)}</span>
+        <span>${day.prepared ? "prepared" : "not prepared yet"}</span></div>
+        ${drafts ? `<button class="primary" onclick='act({action:"approve",day:"${day.date}",id:"all"})'>Approve ${drafts} draft${drafts>1?"s":""}</button>` : ""}</header>
+        ${day.items.length ? day.items.map(i => item(day.date, i)).join("") : `<div class="item"><span></span><span class="empty" style="grid-column:2/-1">Nothing planned.</span></div>`}</div>`;
+    }).join("")}</div>`,
+
+  ideas: d => d.cards.length ? `<div class="cards">${d.cards.map(c => `<div class="idea">
+      <div><span class="chip ${esc(c.status)}">${esc(c.status)}</span><span class="chip">${esc(c.format)}</span>${c.pattern ? `<span class="chip">${esc(c.pattern)}</span>` : ""}</div>
+      <div class="t" style="font-weight:650">${esc(c.title)}</div><div class="hook">“${esc(c.hook)}”</div>
+      <ul>${(c.points||[]).slice(0,6).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+      ${c.inspired_by ? `<a href="${esc(c.inspired_by)}" target="_blank" style="font-size:12px">inspired by ↗</a>` : ""}
+      <div class="btns">${c.status !== "approved" ? `<button onclick='act({action:"idea-approve",path:${JSON.stringify(c.path)}})'>Approve</button>` : ""}
+        <button onclick='act({action:"idea-reject",path:${JSON.stringify(c.path)}})'>Reject</button></div></div>`).join("")}</div>`
+    : `<p class="empty">No open ideas. Press “Write 5 new ideas”, or add a card to 3-studio/ideas/.</p>`,
+
+  table: d => d.rows && d.rows.length ? `<div class="tablewrap"><table><thead><tr>${d.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+      <tbody>${d.rows.map(r => `<tr>${r.map((v, i) => `<td>${(d.links||{})[d.columns[i]] && v ? `<a href="${esc(v)}" target="_blank">open ↗</a>` : fmt(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      ${d.note ? `<div class="note">${esc(d.note)}</div>` : ""}`
+    : `<p class="empty">No data yet.</p>${d.note ? `<div class="note">${esc(d.note)}</div>` : ""}`,
+
+  bars: d => { const max = Math.max(1, ...(d.items||[]).map(i => +i.value || 0));
+    return d.items && d.items.length ? `<div class="bars">${d.items.map(i => `<div class="bar"><span class="lbl" title="${esc(i.label)}">${esc(i.label)}</span>
+      <span class="track"><span class="fill" style="width:${(+i.value||0)/max*100}%;display:block"></span></span><span class="num">${fmt(i.value)}</span></div>`).join("")}</div>`
+    : `<p class="empty">No data yet.</p>`; },
+
+  line: d => { const p = d.points || []; if (p.length < 2) return `<p class="empty">Needs at least two days of syncs.</p>`;
+    const W = 900, H = 200, pad = 32, ys = p.map(q => q.y), lo = Math.min(...ys), hi = Math.max(...ys), span = hi - lo || 1;
+    const X = i => pad + i * (W - 2 * pad) / (p.length - 1), Y = v => H - pad - (v - lo) / span * (H - 2 * pad);
+    const path = p.map((q, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(q.y).toFixed(1)).join(" ");
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(d.label)}">
+      <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+      ${p.map((q, i) => `<circle cx="${X(i)}" cy="${Y(q.y)}" r="3" fill="var(--accent)"><title>${esc(q.x)}: ${q.y}</title></circle>`).join("")}
+      <text x="${pad}" y="${H - 8}">${esc(p[0].x)}</text><text x="${W - pad}" y="${H - 8}" text-anchor="end">${esc(p[p.length-1].x)}</text>
+      <text x="4" y="${Y(hi) + 4}">${hi}</text><text x="4" y="${Y(lo) + 4}">${lo}</text></svg>`; },
+
+  markdown: d => `<div class="md">${md(d.text || "")}</div>`,
+  list: d => d.items && d.items.length ? `<ul class="${d.mono ? "mono" : ""}">${d.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : `<p class="empty">Nothing yet.</p>`,
+};
+
+function item(day, i) {
+  const vid = /\.(mp4|mov|m4v)$/i.test(i.file || ""), img = /\.(png|jpe?g|webp)$/i.test(i.file || "");
+  const thumb = i.preview ? (vid ? `<video class="thumb" src="${media(i.preview)}#t=1.2" muted preload="metadata" controls></video>`
+                                 : img ? `<img class="thumb" src="${media(i.preview)}" alt="">` : `<div class="thumb"></div>`) : `<div class="thumb"></div>`;
+  const b = (a, label, cls = "") => `<button class="${cls}" onclick='act({action:"${a}",day:"${day}",id:${JSON.stringify(i.id)}})'>${label}</button>`;
+  const btns = i.status === "draft" ? b("approve", "Approve", "primary") + b("skip", "Skip")
+             : i.status === "approved" ? b("draft", "Hold") + b("skip", "Skip")
+             : i.status === "manual" ? b("done", "Posted it") + b("skip", "Skip")
+             : i.status === "skipped" && i.file ? b("draft", "Restore") : "";
+  return `<div class="item"><div class="slot">${esc(i.slot)}</div><div class="thumbwrap">${thumb}</div>
+    <div><span class="chip ${esc(i.status)}">${esc(i.status)}</span><span class="chip">${esc(i.kind)}</span>${i.source ? `<span class="chip">${esc(i.source)}</span>` : ""}
+      <div class="t" style="margin-top:4px">${esc(i.title)}</div>
+      ${i.note ? `<div class="note" style="margin-top:2px">${esc(i.note)}</div>` : ""}${i.error ? `<div class="note" style="color:var(--bad)">${esc(i.error)}</div>` : ""}
+      ${i.caption ? `<details><summary>caption</summary><pre>${esc(i.caption)}</pre></details>` : ""}
+      ${i.file ? `<div class="note" style="font-family:var(--mono)">4-calendar/${esc(day)}/${esc(i.file)}</div>` : ""}</div>
+    <div class="btns">${btns}</div></div>`;
+}
+
+function md(t) {   // tiny markdown: headings, lists, code, bold, links, tables as text
+  const blocks = esc(t).split(/\n{2,}/);
+  return blocks.map(b => {
+    if (/^```/.test(b)) return `<pre>${b.replace(/^```\w*\n?|```$/g, "")}</pre>`;
+    if (/^#{1,3} /.test(b)) return b.replace(/^(#{1,3}) (.*)$/gm, (_, h, x) => `<h${h.length}>${x}</h${h.length}>`);
+    if (/^\s*[-*] /.test(b)) return `<ul>${b.split(/\n/).map(l => `<li>${l.replace(/^\s*[-*] /, "")}</li>`).join("")}</ul>`;
+    return `<p>${b.replace(/\n/g, "<br>")}</p>`;
+  }).join("").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+}
+
+function draw(data) {
+  document.title = data.title + " · dashboard";
+  $("#title").textContent = data.title;
+  $("#ws").textContent = data.workspace;
+  $("#mode").className = "badge" + (LIVE ? " live" : "");
+  $("#mode").textContent = LIVE ? "live · " + data.generated.slice(11, 16) : "snapshot · " + data.generated.replace("T", " ").slice(0, 16);
+  $("#hint").textContent = LIVE ? "Refreshes every 30 s." : "Snapshot, rewritten by the scheduler. For buttons and live data run: igautopilot dashboard";
+  const groups = {};
+  data.sections.forEach(s => (groups[s.group] = groups[s.group] || []).push(s));
+  $("#nav").innerHTML = Object.entries(groups).map(([g, ss]) => `<div class="g">${esc(g)}</div>` +
+    ss.map(s => `<a href="#${esc(s.id)}">${esc(s.title)}</a>`).join("")).join("");
+  $("#main").innerHTML = data.sections.map(s => `<section class="card" id="${esc(s.id)}"><h2>${esc(s.title)}</h2>
+    <div class="help">${esc(s.help)}</div>${(R[s.type] || R.markdown)(s.data)}</section>`).join("");
+  document.querySelectorAll("[data-job]").forEach(b => { b.disabled = !LIVE; b.onclick = () => act({action: b.dataset.job}); });
+}
+
+async function load() {
+  if (!LIVE) return draw(EMBEDDED);
+  const y = scrollY;
+  try { draw(await (await fetch("/api/data")).json()); scrollTo(0, y); }
+  catch (e) { toast("Dashboard server not reachable: " + e); }
+}
+load();
+const busy = () => [...document.querySelectorAll("video")].some(v => !v.paused) || document.querySelector("details[open]");
+if (LIVE) setInterval(() => { if (!busy()) load(); }, 30000);
+</script>
+</body>
+</html>

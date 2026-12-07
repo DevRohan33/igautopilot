@@ -1,0 +1,15 @@
+# Secrets for igautopilot. This file never leaves your computer and is git-ignored.
+# How to get these: docs/01-instagram-api-setup.md
+
+# The access token. Either kind works:
+#   IGAA...  Instagram login (route A) - renews itself weekly
+#   EAA...   Facebook login / Graph API Explorer (route B)
+IG_ACCESS_TOKEN=
+
+# Your Instagram *professional account* id (a long number, not your @handle).
+# Optional with an IGAA... token: it is read from the token.
+IG_USER_ID=
+
+# Optional. With it, Claude writes captions and comment-reply drafts from 1-resources/.
+# Without it, captions come from the template in config.json.
+ANTHROPIC_API_KEY=

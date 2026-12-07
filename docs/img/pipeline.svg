@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 150" font-family="-apple-system,Segoe UI,Roboto,sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="12" y="22" width="146" height="96" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="26" y="46" font-size="12" font-weight="700" fill="#0f766e">1</text>
+<text x="26" y="68" font-size="16" font-weight="700" fill="#14181f">Resources</text>
+<text x="26" y="88" font-size="12" fill="#5b6472">about your app</text>
+<text x="26" y="106" font-size="11" fill="#0f766e">you fill</text>
+<path d="M161 70 L178 70" stroke="#5b6472" stroke-width="1.5"/><path d="M178 65 L184 70 L178 75 Z" fill="#5b6472"/>
+<rect x="183" y="22" width="146" height="96" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="197" y="46" font-size="12" font-weight="700" fill="#0f766e">2</text>
+<text x="197" y="68" font-size="16" font-weight="700" fill="#14181f">Research</text>
+<text x="197" y="88" font-size="12" fill="#5b6472">what's viral</text>
+<text x="197" y="106" font-size="11" fill="#0f766e">app</text>
+<path d="M332 70 L349 70" stroke="#5b6472" stroke-width="1.5"/><path d="M349 65 L355 70 L349 75 Z" fill="#5b6472"/>
+<rect x="354" y="22" width="146" height="96" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="368" y="46" font-size="12" font-weight="700" fill="#0f766e">3</text>
+<text x="368" y="68" font-size="16" font-weight="700" fill="#14181f">Studio</text>
+<text x="368" y="88" font-size="12" fill="#5b6472">ideas → designs</text>
+<text x="368" y="106" font-size="11" fill="#0f766e">app + you</text>
+<path d="M503 70 L520 70" stroke="#5b6472" stroke-width="1.5"/><path d="M520 65 L526 70 L520 75 Z" fill="#5b6472"/>
+<rect x="525" y="22" width="146" height="96" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="539" y="46" font-size="12" font-weight="700" fill="#0f766e">4</text>
+<text x="539" y="68" font-size="16" font-weight="700" fill="#14181f">Calendar</text>
+<text x="539" y="88" font-size="12" fill="#5b6472">tomorrow, ready</text>
+<text x="539" y="106" font-size="11" fill="#0f766e">you approve</text>
+<path d="M674 70 L691 70" stroke="#5b6472" stroke-width="1.5"/><path d="M691 65 L697 70 L691 75 Z" fill="#5b6472"/>
+<rect x="696" y="22" width="146" height="96" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="710" y="46" font-size="12" font-weight="700" fill="#0f766e">5</text>
+<text x="710" y="68" font-size="16" font-weight="700" fill="#14181f">Published</text>
+<text x="710" y="88" font-size="12" fill="#5b6472">posted on time</text>
+<text x="710" y="106" font-size="11" fill="#0f766e">app</text>
+<path d="M845 70 L862 70" stroke="#5b6472" stroke-width="1.5"/><path d="M862 65 L868 70 L862 75 Z" fill="#5b6472"/>
+<rect x="867" y="22" width="146" height="96" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="881" y="46" font-size="12" font-weight="700" fill="#0f766e">6</text>
+<text x="881" y="68" font-size="16" font-weight="700" fill="#14181f">Reports</text>
+<text x="881" y="88" font-size="12" fill="#5b6472">what worked</text>
+<text x="881" y="106" font-size="11" fill="#0f766e">app</text>
+<text x="12" y="142" font-size="12" fill="#5b6472">Every box is a numbered folder in workspace/. Tomorrow is always prepared today.</text></svg>

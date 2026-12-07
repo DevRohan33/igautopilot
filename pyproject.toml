@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "igautopilot"
+version = "1.0.0"
+description = "Post Reels and Stories to Instagram on a schedule, from folders on your computer."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Rohan Parveag" }]
+maintainers = [{ name = "Rohan Parveag" }]
+keywords = ["instagram", "reels", "scheduler", "automation", "graph-api"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Environment :: Console",
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "Topic :: Internet",
+  "Topic :: Multimedia :: Video",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = []          # the core uses only the Python standard library
+
+[project.urls]
+Homepage = "https://rohanparveag.in"
+Repository = "https://github.com/DevRohan33/igautopilot"
+Documentation = "https://github.com/DevRohan33/igautopilot/tree/main/docs"
+Issues = "https://github.com/DevRohan33/igautopilot/issues"
+Changelog = "https://github.com/DevRohan33/igautopilot/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+studio = ["playwright>=1.40"]   # only to render HTML designs (auto mode, `igautopilot render`)
+
+[project.scripts]
+igautopilot = "igautopilot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+igautopilot = ["templates/**/*", "dashboard/static/*"]

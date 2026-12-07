@@ -1,0 +1,65 @@
+{
+  "brand_name": "My App",
+  "handle": "@yourhandle",
+
+  "workflow": {
+    "mode": "manual",
+    "prepare_at": "18:00",
+    "require_approval": true,
+    "auto_formats": ["carousel-video", "text-reel"],
+    "carousel_as": "video"
+  },
+
+  "schedule": {
+    "paused": false,
+    "reels": ["13:30", "20:30"],
+    "stories": ["09:30"],
+    "reminders": {
+      "11:00": "Engagement round: comment on 10 posts in your niche",
+      "21:45": "Reply to today's comments and DMs"
+    },
+    "quiet_from": "23:00",
+    "quiet_until": "07:00",
+    "min_gap_minutes": 90,
+    "weekly_analysis": { "weekday": 0, "time": "09:00" },
+    "sync_every_hours": 6
+  },
+
+  "research": {
+    "accounts": [],
+    "hashtags": [],
+    "per_account": 25,
+    "min_outlier": 1.5,
+    "every_days": 7
+  },
+
+  "caption": {
+    "mode": "auto",
+    "template": "{title}\n\n{hashtags}",
+    "hashtags": ["yourniche", "yourproduct", "yourcity"],
+    "max_hashtags": 5,
+    "max_chars": 2200
+  },
+
+  "profile": { "search_words": [], "audience_words": [] },
+
+  "stories": { "seconds": 6, "background": "000000" },
+
+  "comments": {
+    "auto_reply": false,
+    "lookback_media": 5,
+    "skip_if_already_replied": true,
+    "escalate_keywords": ["refund", "broken", "scam", "lawsuit", "bug", "crash", "cancel", "not working"]
+  },
+  "dms": { "draft_only": true },
+
+  "dashboard": {
+    "port": 8765,
+    "sections": [
+      { "title": "My notes", "file": "1-resources/faq.md", "group": "Yours" }
+    ]
+  },
+
+  "api_version": "v23.0",
+  "share_to_feed": true
+}
